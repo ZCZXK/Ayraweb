@@ -3,7 +3,7 @@ import { getRedirectLinkByHost } from './lib/redirect-links'
 
 const PREVIEW_CRAWLER = /discordbot|whatsapp|facebookexternalhit|facebot|twitterbot|slackbot|telegrambot|linkedinbot|skypeuripreview/i
 const RESERVED_SUBDOMAINS = new Set([
-  'admin', 'api', 'assets', 'cdn', 'cf7yce', 'contact', 'cookies', 'favicon', 'ftp', 'go', 'mail', 'policy', 'privacy',
+  'admin', 'api', 'assets', 'ayramail', 'cdn', 'cf7yce', 'contact', 'cookies', 'favicon', 'ftp', 'go', 'mail', 'policy', 'privacy',
   'robots', 'share', 'sitemap', 'snicker', 'smtp', 'status', 'subdomain', 'support', 'terms', 'www',
 ])
 const DOMAIN_SUFFIX = '.ayrabot.fun'
@@ -65,6 +65,10 @@ export function proxy(request: NextRequest) {
   const hostPage = HOST_PAGES.get(hostname)
   if (hostPage && request.nextUrl.pathname === '/') {
     return NextResponse.rewrite(new URL(hostPage, request.url))
+  }
+
+  if (hostname === 'ayramail.ayrabot.fun' && request.nextUrl.pathname === '/') {
+    return NextResponse.rewrite(new URL('/mail', request.url))
   }
 
   if (hostname.endsWith(DOMAIN_SUFFIX) && hostname !== `ayrabot.fun`) {

@@ -16,6 +16,9 @@ pnpm dev
 - Email support: <mailto:flewd7560@gmail.com>
 - Privacy: `/privacy`
 - Terms: `/terms`
+- Ayra Mail: <https://ayramail.ayrabot.fun/>
+
+Ayra Mail is integrated into this same Next.js/Vercel project. The `ayramail.ayrabot.fun` host rewrites to `/mail`, while its mailbox API stores visitor sessions in the existing private Vercel Blob store when configured. Each visitor can generate two randomized addresses per UTC day; addresses expire after 24 hours.
 
 ## Private redirect manager
 

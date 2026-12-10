@@ -1,6 +1,7 @@
 {
   "routes": [
     { "path": "/", "title": "Ayra Discord Bot" },
+    { "path": "/mail", "title": "Ayra Mail" },
     { "path": "/portfolio", "title": "cf7yce Portfolio" },
     { "path": "/cookies", "title": "Cookies and Advertising" },
     { "path": "/privacy", "title": "Ayra Privacy Policy" },
