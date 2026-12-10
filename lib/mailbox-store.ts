@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { get, put } from '@vercel/blob'
+import { get, list, put } from '@vercel/blob'
 
 export const MAIL_DOMAIN = 'ayramail.ayrabot.fun'
 export const DAILY_LIMIT = 2
@@ -113,7 +113,27 @@ export async function registerMailboxAddress(visitorId: string, mailbox: Mailbox
 
 export async function findMailboxOwner(address: string) {
   const index = await readAddressIndex()
-  return index[normalizeAddress(address)] ?? null
+  const normalized = normalizeAddress(address)
+  if (index[normalized]) return index[normalized]
+
+  try {
+    const blobs = await list({ prefix: STORAGE_PREFIX, limit: 1000 })
+    for (const blob of blobs.blobs) {
+      const visitorId = blob.pathname.slice(STORAGE_PREFIX.length).replace(/\.json$/, '')
+      const sessionBlob = await get(blob.pathname, { access: 'private', useCache: false })
+      if (!sessionBlob?.stream) continue
+      const session = JSON.parse(await new Response(sessionBlob.stream).text()) as MailboxSession
+      const mailbox = session.mailboxes?.find((item) => normalizeAddress(item.address) === normalized)
+      if (mailbox) {
+        index[normalized] = { visitorId, mailboxId: mailbox.id }
+        await writeAddressIndex(index)
+        return index[normalized]
+      }
+    }
+  } catch {
+    // A missing or unavailable Blob index simply behaves like an unknown mailbox.
+  }
+  return null
 }
 
 export function todayStart() {
