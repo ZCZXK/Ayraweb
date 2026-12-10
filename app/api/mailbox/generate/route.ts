@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { activeMailboxes, createMailbox, DAILY_LIMIT, MAIL_DOMAIN, publicMailbox, readMailboxSession, usedToday, writeMailboxSession } from '@/lib/mailbox-store'
+import { activeMailboxes, createMailbox, DAILY_LIMIT, MAIL_DOMAIN, publicMailbox, readMailboxSession, registerMailboxAddress, usedToday, writeMailboxSession } from '@/lib/mailbox-store'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
   const mailbox = createMailbox()
   session.mailboxes = [...session.mailboxes, mailbox]
   await writeMailboxSession(id, session)
+  await registerMailboxAddress(id, mailbox)
 
   const response = NextResponse.json({
     domain: MAIL_DOMAIN,

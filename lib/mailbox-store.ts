@@ -6,6 +6,7 @@ export const MAIL_DOMAIN = 'ayramail.ayrabot.fun'
 export const DAILY_LIMIT = 2
 const MAILBOX_LIFETIME_MS = 24 * 60 * 60 * 1000
 const STORAGE_PREFIX = 'mailbox-sessions/'
+const ADDRESS_INDEX_PATH = 'mailbox-addresses/index.json'
 
 export type MailMessage = {
   id: string
@@ -32,6 +33,7 @@ export type MailboxSession = {
 }
 
 const memoryStore = new Map<string, MailboxSession>()
+const memoryAddressIndex = new Map<string, { visitorId: string; mailboxId: string }>()
 
 function storagePath(visitorId: string) {
   return `${STORAGE_PREFIX}${visitorId}.json`
@@ -67,6 +69,51 @@ export async function writeMailboxSession(visitorId: string, session: MailboxSes
   } catch {
     // The in-memory fallback keeps Preview functional when Blob is not configured.
   }
+}
+
+type MailboxAddressIndex = Record<string, { visitorId: string; mailboxId: string }>
+
+async function readAddressIndex(): Promise<MailboxAddressIndex> {
+  try {
+    const blob = await get(ADDRESS_INDEX_PATH, { access: 'private', useCache: false })
+    if (blob?.statusCode === 200 && blob.stream) {
+      const parsed = JSON.parse(await new Response(blob.stream).text()) as MailboxAddressIndex
+      if (parsed && typeof parsed === 'object') return parsed
+    }
+  } catch {
+    // Preview and local development can use the process-local fallback.
+  }
+  return Object.fromEntries(memoryAddressIndex)
+}
+
+async function writeAddressIndex(index: MailboxAddressIndex) {
+  for (const [address, value] of Object.entries(index)) memoryAddressIndex.set(address, value)
+  try {
+    await put(ADDRESS_INDEX_PATH, JSON.stringify(index), {
+      access: 'private',
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      cacheControlMaxAge: 0,
+      contentType: 'application/json; charset=utf-8',
+    })
+  } catch {
+    // The in-memory fallback keeps Preview functional when Blob is not configured.
+  }
+}
+
+function normalizeAddress(address: string) {
+  return address.trim().toLowerCase()
+}
+
+export async function registerMailboxAddress(visitorId: string, mailbox: Mailbox) {
+  const index = await readAddressIndex()
+  index[normalizeAddress(mailbox.address)] = { visitorId, mailboxId: mailbox.id }
+  await writeAddressIndex(index)
+}
+
+export async function findMailboxOwner(address: string) {
+  const index = await readAddressIndex()
+  return index[normalizeAddress(address)] ?? null
 }
 
 export function todayStart() {
