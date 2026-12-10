@@ -18,7 +18,7 @@ pnpm dev
 - Terms: `/terms`
 - Ayra Mail: <https://ayramail.ayrabot.fun/>
 
-Ayra Mail is integrated into this same Next.js/Vercel project. The `ayramail.ayrabot.fun` host rewrites to `/mail`, while its mailbox API stores visitor sessions in the existing private Vercel Blob store when configured. Each visitor can generate two randomized addresses per UTC day; addresses expire after 24 hours.
+Ayra Mail is integrated into this same Next.js/Vercel project. The `ayramail.ayrabot.fun` host rewrites to `/mail`, while its mailbox API stores visitor sessions and the inbound address index in the existing private Vercel Blob store when configured. Each visitor can generate two randomized addresses per UTC day; addresses expire after 24 hours. Cloudflare Email Routing sends inbound mail to the `ayra-mail-inbound` Worker, which authenticates against `/api/mailbox/inbound` and appends messages to the matching temporary mailbox. The Worker source is maintained in `workers/ayra-mail-inbound.js`; its production token is stored as a Cloudflare secret binding and as the Vercel `MAIL_INBOUND_TOKEN` production environment variable.
 
 ## Private redirect manager
 
