@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { redirect } from 'next/navigation'
+import { PasswordLoginForm } from '@/components/password-login-form'
 import { getAdminSession } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
@@ -35,6 +36,8 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
         <a className="glass-button glass-button--primary admin-auth-button" href="/api/auth/discord/login">
           Continue with Discord
         </a>
+        <p className="admin-auth-divider"><span>or</span></p>
+        <PasswordLoginForm />
         <a className="admin-back-link" href="/">Back to Ayra</a>
       </section>
     </main>

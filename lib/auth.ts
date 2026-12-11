@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { createHmac, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
 
 export const DISCORD_CLIENT_ID = '1489882067239047168'
@@ -63,6 +63,23 @@ export function createSessionToken(userId: string) {
   })).toString('base64url')
 
   return `${payload}.${sign(payload, 'session')}`
+}
+
+// Password sign-in for the owner. The password lives only in the ADMIN_PASSWORD environment variable.
+export function isPasswordLoginConfigured() {
+  return Boolean(process.env.ADMIN_PASSWORD && process.env.DISCORD_ADMIN_USER_ID)
+}
+
+export function verifyAdminPassword(input: string) {
+  const expected = process.env.ADMIN_PASSWORD
+  if (!expected || !process.env.DISCORD_ADMIN_USER_ID) return false
+  const left = createHash('sha256').update(input).digest()
+  const right = createHash('sha256').update(expected).digest()
+  return timingSafeEqual(left, right)
+}
+
+export function createPasswordSessionToken() {
+  return createSessionToken(process.env.DISCORD_ADMIN_USER_ID ?? '')
 }
 
 export function verifySessionToken(token: string | undefined) {
