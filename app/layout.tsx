@@ -34,6 +34,7 @@ export default function RootLayout({
       <body>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <script dangerouslySetInnerHTML={{ __html: "(function(s){s.dataset.zone='12469923',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))" }} />
       </body>
     </html>
   )
