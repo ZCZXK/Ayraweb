@@ -16,10 +16,15 @@ export async function generateMetadata({ params }: ScriptPageProps): Promise<Met
   try {
     const script = isValidScriptSlug(slug) ? await getScript(slug) : null
     if (!script) return { title: 'Script not found — Ayra Scripts' }
+    const label = script.game ? `${script.title} (${script.game})` : script.title
+    const description = script.description || `Copy the ${label} Roblox script from Ayra Scripts.`
     return {
-      title: `${script.title} — Ayra Scripts`,
-      description: script.description || `Copy the ${script.title} Roblox script.`,
+      title: `${label} Roblox Script | Ayra Scripts`,
+      description,
+      keywords: [`${script.title} script`, script.game ? `${script.game} script` : 'Roblox script', 'Roblox scripts', 'rblx scripts'],
       alternates: { canonical: `https://scripts.ayrabot.fun/s/${script.slug}` },
+      openGraph: { type: 'article', url: `https://scripts.ayrabot.fun/s/${script.slug}`, siteName: 'Ayra Scripts', title: `${label} Roblox Script`, description },
+      twitter: { card: 'summary', title: `${label} Roblox Script`, description },
     }
   } catch {
     return { title: 'Ayra Scripts' }
@@ -50,8 +55,21 @@ export default async function ScriptPage({ params }: ScriptPageProps) {
 
   const code = gate === 'unlocked' ? await getScriptCode(script.slug, true) : null
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: script.title,
+    description: script.description || undefined,
+    about: script.game || 'Roblox',
+    url: `https://scripts.ayrabot.fun/s/${script.slug}`,
+    datePublished: script.createdAt,
+    dateModified: script.updatedAt,
+    isPartOf: { '@type': 'WebSite', name: 'Ayra Scripts', url: 'https://scripts.ayrabot.fun/' },
+  }
+
   return (
     <ScriptsShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <a className="scripts-back" href="/">← All scripts</a>
       <article className="scripts-detail">
         <div className="scripts-card-top">
