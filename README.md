@@ -16,9 +16,9 @@ pnpm dev
 - Email support: <mailto:flewd7560@gmail.com>
 - Privacy: `/privacy`
 - Terms: `/terms`
-- Ayra Mail: <https://ayramail.ayrabot.fun/>
+- Ayra Scripts: <https://scripts.ayrabot.fun/>
 
-Ayra Mail is integrated into this same Next.js/Vercel project. The `ayramail.ayrabot.fun` host rewrites to `/mail`, while its mailbox API stores visitor sessions and the inbound address index in the existing private Vercel Blob store when configured. Each visitor can generate two randomized addresses per UTC day; addresses expire after 24 hours. Cloudflare Email Routing sends inbound mail to the `ayra-mail-inbound` Worker, which authenticates against `/api/mailbox/inbound` and appends messages to the matching temporary mailbox. The Worker source is maintained in `workers/ayra-mail-inbound.js`; its production token is stored as a Cloudflare secret binding and as the Vercel `MAIL_INBOUND_TOKEN` production environment variable.
+Ayra Scripts is part of this same Next.js/Vercel project. The `scripts.ayrabot.fun` host rewrites `/` to `/scripts` and `/s/<slug>` to `/scripts/<slug>`. Scripts are uploaded by the owner at `/admin/scripts` (Discord sign-in, same as the redirect manager) and stored in the private Vercel Blob store (`scripts-hub/index.json` plus one `scripts-hub/code/<slug>.lua` per script). A script can have an optional Lootlabs link: visitors are sent through `/api/scripts/<slug>/start`, which sets a signed cookie and redirects to Lootlabs; set the Lootlabs destination to `https://scripts.ayrabot.fun/s/<slug>` and the code unlocks once the cookie is at least 20 seconds old.
 
 ## Private redirect manager
 

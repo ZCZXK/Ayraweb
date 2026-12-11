@@ -108,7 +108,10 @@ export function RedirectManager({ initialLinks }: { initialLinks: RedirectRow[] 
           <span className="admin-brand-mark">A</span>
           <span>Ayra <small>LINKS</small></span>
         </a>
-        <button className="admin-logout" type="button" onClick={logout}>Sign out</button>
+        <div className="admin-header-actions">
+          <a className="admin-logout" href="/admin/scripts">Scripts</a>
+          <button className="admin-logout" type="button" onClick={logout}>Sign out</button>
+        </div>
       </header>
 
       <div className="admin-content">

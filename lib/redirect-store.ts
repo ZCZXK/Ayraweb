@@ -22,7 +22,7 @@ const STORAGE_PATH = 'redirect-manager/links.json'
 const MAX_LINKS = 250
 const RESERVED_SLUGS = new Set([
   'admin', 'api', 'assets', 'ayramail', 'cdn', 'cf7yce', 'contact', 'cookies', 'favicon', 'ftp', 'go', 'mail', 'policy', 'privacy',
-  'robots', 'share', 'sitemap', 'snicker', 'smtp', 'status', 'subdomain', 'support', 'terms',
+  'robots', 'scripts', 'share', 'sitemap', 'snicker', 'smtp', 'status', 'subdomain', 'support', 'terms',
   'www', '_next',
 ])
 

@@ -4,7 +4,7 @@ import { getRedirectLinkByHost } from './lib/redirect-links'
 const PREVIEW_CRAWLER = /discordbot|whatsapp|facebookexternalhit|facebot|twitterbot|slackbot|telegrambot|linkedinbot|skypeuripreview/i
 const RESERVED_SUBDOMAINS = new Set([
   'admin', 'api', 'assets', 'ayramail', 'cdn', 'cf7yce', 'contact', 'cookies', 'favicon', 'ftp', 'go', 'mail', 'policy', 'privacy',
-  'robots', 'share', 'sitemap', 'snicker', 'smtp', 'status', 'subdomain', 'support', 'terms', 'www',
+  'robots', 'scripts', 'share', 'sitemap', 'snicker', 'smtp', 'status', 'subdomain', 'support', 'terms', 'www',
 ])
 const DOMAIN_SUFFIX = '.ayrabot.fun'
 const VALID_ALIAS = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -67,8 +67,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL(hostPage, request.url))
   }
 
-  if (hostname === 'ayramail.ayrabot.fun' && request.nextUrl.pathname === '/') {
-    return NextResponse.rewrite(new URL('/mail', request.url))
+  if (hostname === 'scripts.ayrabot.fun') {
+    const pathname = request.nextUrl.pathname
+    if (pathname === '/') return NextResponse.rewrite(new URL('/scripts', request.url))
+    const scriptMatch = /^\/s\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)
+    if (scriptMatch) return NextResponse.rewrite(new URL(`/scripts/${scriptMatch[1]}`, request.url))
   }
 
   if (hostname.endsWith(DOMAIN_SUFFIX) && hostname !== `ayrabot.fun`) {

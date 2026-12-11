@@ -61,7 +61,7 @@ export default function Home() {
           <span className="brand-name">AYRA<span className="brand-period">.</span></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#commands">Commands</a><a href="https://ayramail.ayrabot.fun/">Ayra Mail</a><a href="#reviews">Reviews</a><a href="#support">Support</a>
+          <a href="#commands">Commands</a><a href="https://scripts.ayrabot.fun/">Scripts</a><a href="#reviews">Reviews</a><a href="#support">Support</a>
         </nav>
         <ThemeToggle />
         <a className="glass-button glass-button--small" href={INVITE_URL} target="_blank" rel="noopener noreferrer"><Icon name="discord" /><span>Invite Ayra</span><Icon name="arrow" className="button-arrow" /></a>
