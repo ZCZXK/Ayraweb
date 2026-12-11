@@ -1,3 +1,4 @@
+import { gameSlug } from '@/lib/game-slug'
 import { SCRIPTS_ORIGIN, listScripts } from '@/lib/scripts-store'
 
 export const runtime = 'nodejs'
@@ -11,8 +12,16 @@ function escapeXml(value: string) {
 export async function GET() {
   let entries = ''
   try {
-    entries = (await listScripts()).map((script) =>
-      `<url><loc>${escapeXml(`${SCRIPTS_ORIGIN}/s/${script.slug}`)}</loc><lastmod>${escapeXml(script.updatedAt)}</lastmod></url>`).join('')
+    const scripts = await listScripts()
+    const games = new Map<string, string>()
+    for (const script of scripts) {
+      const slug = gameSlug(script.game)
+      if (slug && (games.get(slug) ?? '') < script.updatedAt) games.set(slug, script.updatedAt)
+    }
+    entries = [...games].map(([slug, updatedAt]) =>
+      `<url><loc>${escapeXml(`${SCRIPTS_ORIGIN}/g/${slug}`)}</loc><lastmod>${escapeXml(updatedAt)}</lastmod></url>`).join('') +
+      scripts.map((script) =>
+        `<url><loc>${escapeXml(`${SCRIPTS_ORIGIN}/s/${script.slug}`)}</loc><lastmod>${escapeXml(script.updatedAt)}</lastmod></url>`).join('')
   } catch {
     // Fall back to just the home page if the store is briefly unavailable.
   }

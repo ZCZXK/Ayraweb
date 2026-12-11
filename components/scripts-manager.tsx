@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import { POPULAR_GAMES } from '@/lib/popular-games'
 import type { ScriptMeta } from '@/lib/scripts-store'
 
 type ApiResponse = { script?: ScriptMeta; code?: string; error?: string }
@@ -28,11 +29,13 @@ export function ScriptsManager({ initialScripts }: { initialScripts: ScriptMeta[
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
-  function resetForm() {
+  const gameOptions = [...new Set([...scripts.map((item) => item.game).filter(Boolean), ...POPULAR_GAMES])]
+
+  function resetForm(keepGame = '') {
     setTitle('')
     setSlug('')
     setSlugTouched(false)
-    setGame('')
+    setGame(keepGame)
     setLootlabsUrl('')
     setDescription('')
     setCode('')
@@ -86,9 +89,9 @@ export function ScriptsManager({ initialScripts }: { initialScripts: ScriptMeta[
         setMessage('Script updated.')
       } else {
         setScripts((current) => [result.script!, ...current])
-        setMessage('Script published.')
+        setMessage('Script published. The game is kept so you can add the next one quickly.')
       }
-      resetForm()
+      resetForm(editing ? '' : game)
     } catch (submissionError) {
       setError(submissionError instanceof Error ? submissionError.message : 'Unable to save this script.')
     } finally {
@@ -157,7 +160,7 @@ export function ScriptsManager({ initialScripts }: { initialScripts: ScriptMeta[
               <p className="eyebrow">{editing ? 'EDITING' : 'NEW SCRIPT'}</p>
               <h2>{editing ? 'Edit script' : 'Upload a script'}</h2>
             </div>
-            {editing && <button className="admin-text-button" type="button" onClick={resetForm}>Cancel edit</button>}
+            {editing && <button className="admin-text-button" type="button" onClick={() => resetForm()}>Cancel edit</button>}
           </div>
           <form className="admin-form admin-form--stacked" onSubmit={submit}>
             <div className="admin-form-row">
@@ -181,7 +184,10 @@ export function ScriptsManager({ initialScripts }: { initialScripts: ScriptMeta[
               </label>
               <label>
                 <span>Game</span>
-                <input maxLength={60} placeholder="Blox Fruits" value={game} onChange={(event) => setGame(event.target.value)} />
+                <input list="game-options" maxLength={60} placeholder="Pick or type a game" value={game} onChange={(event) => setGame(event.target.value)} />
+                <datalist id="game-options">
+                  {gameOptions.map((name) => <option key={name} value={name} />)}
+                </datalist>
               </label>
             </div>
             <label>

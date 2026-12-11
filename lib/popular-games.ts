@@ -1,0 +1,23 @@
+// Suggestions for the game field in the admin form. Only games that have uploaded scripts appear on the public site.
+export const POPULAR_GAMES = [
+  'Steal an Egg',
+  'Blox Fruits',
+  'Murder Mystery 2',
+  'Grow a Garden',
+  'Steal a Brainrot',
+  'Rivals',
+  'Blade Ball',
+  'Pet Simulator 99',
+  'Adopt Me!',
+  'Brookhaven RP',
+  'Da Hood',
+  'Arsenal',
+  'Jailbreak',
+  'DOORS',
+  '99 Nights in the Forest',
+  'King Legacy',
+  'Fisch',
+  'Dead Rails',
+  'Anime Vanguards',
+  'Bee Swarm Simulator',
+] as const

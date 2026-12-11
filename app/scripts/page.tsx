@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ScriptsBrowser, type PublicScript } from '@/components/scripts-browser'
 import { ScriptsShell } from '@/components/scripts-shell'
+import { gameSlug } from '@/lib/game-slug'
 import { listScripts } from '@/lib/scripts-store'
 
 export const runtime = 'nodejs'
@@ -27,6 +28,7 @@ export default async function ScriptsPage() {
       slug: script.slug,
       title: script.title,
       game: script.game,
+      gameSlug: gameSlug(script.game),
       description: script.description,
       gated: Boolean(script.lootlabsUrl),
       updatedAt: script.updatedAt,

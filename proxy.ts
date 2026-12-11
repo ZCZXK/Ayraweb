@@ -70,6 +70,8 @@ export function proxy(request: NextRequest) {
   if (hostname === 'scripts.ayrabot.fun') {
     const pathname = request.nextUrl.pathname
     if (pathname === '/') return NextResponse.rewrite(new URL('/scripts', request.url))
+    const gameMatch = /^\/g\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)
+    if (gameMatch) return NextResponse.rewrite(new URL(`/scripts/game/${gameMatch[1]}`, request.url))
     if (pathname === '/sitemap.xml') return NextResponse.rewrite(new URL('/scripts/sitemap.xml', request.url))
     if (pathname === '/robots.txt') return NextResponse.rewrite(new URL('/scripts/robots.txt', request.url))
     const scriptMatch = /^\/s\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)

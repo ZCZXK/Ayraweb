@@ -714,3 +714,13 @@ a.admin-logout { display: inline-flex; align-items: center; }
 .scripts-footer { display: grid; gap: 6px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.6; }
 .scripts-footer p { margin: 0; }
 .scripts-footer a:hover { color: var(--mint); }
+
+/* Scripts: browse-by-game chips and sections */
+.scripts-games { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.scripts-game-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: rgba(127,127,127,.07); font-size: 12px; font-weight: 600; transition: border-color .2s ease, background .2s ease; }
+.scripts-game-chip span { color: var(--mint); font-size: 10px; }
+.scripts-game-chip:hover { border-color: rgba(200,255,224,.34); background: rgba(127,127,127,.12); }
+.scripts-section { margin-bottom: 38px; }
+.scripts-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.scripts-section-heading h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.04em; }
+.scripts-section-heading a { color: var(--mint); font-size: 12px; font-weight: 600; }
